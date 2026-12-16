@@ -1,7 +1,7 @@
-from dauvao import get_valid_directory, copy_input_directory, filter_images
-from thoigian import organize_images_by_date
-import vector
-import phancum
+from src.dauvao import get_valid_directory, copy_input_directory, filter_images
+from src.thoigian import organize_images_by_date
+from src import vector
+from src import phancum
 import time
 def main():
     directory = get_valid_directory()
