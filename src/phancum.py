@@ -21,7 +21,7 @@ def cluster_images(images, features, directory):
     distance_matrix = 1 - similarity_matrix
     clustering_model = AgglomerativeClustering(
         n_clusters=None,
-        distance_threshold=1,
+        distance_threshold=0.25,
         metric='precomputed',
         linkage='average'
     )
@@ -38,14 +38,15 @@ def cluster_images(images, features, directory):
         print(f"Đã tạo thư mục Group_{cluster_id} với các ảnh tương đồng.")
 
 def process_clustering(directory):
-    folders = [folder for folder in os.listdir(directory) if os.path.isdir(os.path.join(directory, folder))]
-    if folders:
-        for folder in folders:
-            folder_path = os.path.join(directory, folder)
-            images, features = load_features(folder_path)
-            if images and features is not None:
-                cluster_images(images, features, folder_path)
-    else:
-        images, features = load_features(directory)
+    target_dirs = [
+        os.path.join(directory, folder)
+        for folder in os.listdir(directory)
+        if os.path.isdir(os.path.join(directory, folder))
+    ]
+    if not target_dirs:
+        target_dirs = [directory]
+
+    for target_dir in target_dirs:
+        images, features = load_features(target_dir)
         if images and features is not None:
-            cluster_images(images, features, directory)
+            cluster_images(images, features, target_dir)
